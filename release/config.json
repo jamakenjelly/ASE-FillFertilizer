@@ -1,0 +1,35 @@
+{
+  "FillFertilizer": {
+    "Enabled": true,
+    "Command": "/fert",
+    "Range": 6300.0,
+    "CooldownSeconds": 60,
+    "OnlyOwnTribe": true,
+    "RequireAdmin": false,
+    "ChatPrefix": "[FillFertilizer]",
+    "LogUses": true,
+    "FertilizerClasses": [
+      "fertilizer"
+    ],
+    "SourceDinoClasses": [
+      "dungbeetle"
+    ],
+    "CropPlotClassNameFilters": [
+      "cropplot"
+    ],
+    "AutoFill": {
+      "Enabled": true,
+      "IntervalSeconds": 60,
+      "Log": false
+    },
+    "ReservedPlotSlots": 2,
+    "LinkedBeetles": {
+      "Enabled": true,
+      "Command": "/cropplot",
+      "LinkedName": "Fertilizer Linked",
+      "Range": 15000.0,
+      "Reach": 1500.0,
+      "RequireLinkedPlots": true
+    }
+  }
+}

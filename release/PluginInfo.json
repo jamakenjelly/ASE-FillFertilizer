@@ -1,0 +1,6 @@
+{
+  "FullName": "FillFertilizer",
+  "Description": "/fert tops up every owned crop plot in range with Fertilizer, pooled from the player's own inventory and any nearby owned Dung Beetle. Same even-split water-filling distribution FillTurret's /fill uses for turrets/ammo.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}

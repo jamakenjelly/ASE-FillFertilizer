@@ -1,0 +1,73 @@
+// Commands:
+//   /fert - tops up every owned crop plot in range with fertilizer,
+//           pooled from your own inventory and any nearby owned Dung
+//           Beetle. Chat command name follows "Command" below.
+{
+  "FillFertilizer": {
+    // Enables the plugin.
+    "Enabled": true,
+
+    // Chat command a player types to fill nearby owned crop plots.
+    // Auto-prefixed with "/" if missing.
+    "Command": "/fert",
+
+    // Only crop plots (and Dung Beetles - see below) within this many
+    // Unreal units of the player are included - not foundation tiles. A
+    // standard ARK foundation is ~300 units per side, so 6300 units is
+    // roughly a 21-foundation radius.
+    "Range": 6300.0,
+
+    // Minimum seconds a player must wait between uses, to prevent
+    // spamming the command.
+    "CooldownSeconds": 60,
+
+    // Restricts the command to server admins (bIsAdmin) if true.
+    "RequireAdmin": false,
+
+    // Only include crop plots/Dung Beetles on the player's own tribe/team.
+    "OnlyOwnTribe": true,
+
+    // Fertilizer pooled from the player's own inventory AND any nearby
+    // owned Dung Beetle's inventory (it passively produces Fertilizer
+    // over time) is distributed across every owned crop plot in range up
+    // to each plot's own real capacity (its inventory slot count times
+    // Fertilizer's real max stack size on this server, stack-size
+    // multiplier and any per-item override included) - the same even-
+    // split-with-carry-forward water-filling FillTurret's /fill already
+    // uses for turrets, so a small-capacity crop plot doesn't hog a share
+    // meant to also cover a bigger one. Any fertilizer left over once
+    // every plot is full goes to a nearby owned Dung Beetle first (if it
+    // has room) - only what doesn't fit anywhere ends up back in the
+    // player's own inventory.
+
+    "ChatPrefix": "[FillFertilizer]",
+
+    // Logs steam ID, crop plot count, and total fertilizer moved on every use.
+    "LogUses": true,
+
+    // Only items whose class name contains one of these fragments (case-
+    // insensitive substring) are ever treated as fertilizer.
+    "FertilizerClasses": [
+      "fertilizer"
+    ],
+
+    // Only tamed dinos whose class name contains one of these fragments
+    // are ever counted as a fertilizer source. Add another fragment here
+    // if you want a different dino (or a modded one) to also count.
+    // Covers both DungBeetle_Character_BP and its Aberrant variant by
+    // default.
+    "SourceDinoClasses": [
+      "dungbeetle"
+    ],
+
+    // Only structures whose own class name contains one of these
+    // fragments (case-insensitive plain substring) ever count as a crop
+    // plot. "cropplot" alone covers every vanilla size/variant
+    // (PrimalItemStructure_CropPlot_Small/Medium/Large/Tek/Underwater all
+    // share that fragment) - add another fragment here for a modded crop
+    // plot that doesn't contain "cropplot" in its own class name.
+    "CropPlotClassNameFilters": [
+      "cropplot"
+    ]
+  }
+}
